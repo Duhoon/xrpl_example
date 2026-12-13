@@ -9,6 +9,10 @@ const config: HardhatUserConfig = {
     xprlTestEVM: {
       url: process.env.XRPL_EVM_RPC_URL,
       accounts: [process.env.EVM_PK!],
+    },
+    xrplDevEVM: {
+      url: process.env.XRPL_DEV_EVM_RPC_URL,
+      accounts: [process.env.EVM_PK!],
     }
   }
 };

@@ -1,4 +1,4 @@
-import { Wallet, Client, Payment, convertStringToHex } from 'xrpl';
+import { Wallet, Client, Payment } from 'xrpl';
 import * as dotenv from 'dotenv';
 dotenv.config();
 
@@ -14,9 +14,9 @@ dotenv.config();
     const payment: Payment = {
         TransactionType: "Payment",
         Account: wallet.address, // Sender's address
-        Amount: "50000000", // 50 XRP in drops
-        
-        Destination: "rsCPY4vwEiGogSraV9FeRZXca6gUBWZkhg",
+        Amount: "30000000", // 30 XRP in drops
+        // Destination: "rGAbJZEzU6WaYv5y1LfyN7LBBcQJ3TxsKC", // dev
+        Destination: "rsCPY4vwEiGogSraV9FeRZXca6gUBWZkhg", // test
         Memos: [
         {
             Memo: {
@@ -25,7 +25,7 @@ dotenv.config();
                 .toString("hex")
                 .toUpperCase(),
             // Destination contract address (hexadecimal, without 0x prefix, and toUpperCase)
-            MemoData: "f39Fd6e51aad88F6F4ce6aB8827279cffFb92266".toUpperCase(),
+            MemoData: "c25f70bcd5cE5B3b48aC16e3b87a6A9c1d55C4CF".toUpperCase(),
             },
         },
         {
@@ -36,6 +36,8 @@ dotenv.config();
                 .toUpperCase(),
             // The destination chain ID on the Axelar network (hexadecimal)
             // for Devnet
+            // MemoData: Buffer.from("xrpl-evm-devnet").toString("hex").toUpperCase(),
+            // for Testnet
             MemoData: Buffer.from("xrpl-evm-test-1").toString("hex").toUpperCase(),
             },
         },
